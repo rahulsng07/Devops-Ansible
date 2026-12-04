@@ -1,0 +1,14 @@
+---
+- name: delete users to all servers
+  hosts: all
+  become: yes
+  tasks:
+    - name: delete the users
+      ansible.builtin.user:
+        name: "{{ item }}"
+        state: absent
+        remove: yes
+      loop:
+        - e25
+        - e26
+        - e24

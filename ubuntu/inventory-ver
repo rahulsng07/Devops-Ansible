@@ -1,0 +1,7 @@
+[servers]
+server1 ansible_host=13.232.129.110 package_name=maven
+server2 ansible_host=35.154.191.244 package_name=nginx
+
+[servers:vars]
+ansible_user=ubuntu
+ansible_ssh_private_key_file=/home/ubuntu/ansiblekey.pem

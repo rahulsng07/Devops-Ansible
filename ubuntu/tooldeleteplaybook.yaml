@@ -1,0 +1,14 @@
+---
+- name: delete tool using var
+  hosts: servers
+  become: yes
+
+  vars:
+   package_name: maven
+
+  tasks:
+   - name: delete tool
+     ansible.builtin.apt:
+       name: "{{ package_name }}"
+       state: absent
+       update_cache: yes

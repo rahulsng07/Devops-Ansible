@@ -1,0 +1,16 @@
+---
+- name: all users to all servers
+  hosts: all
+  become: yes
+  tasks:
+    - name: Add the users
+      ansible.builtin.user:
+        name: rahul
+        create_home: yes
+        shell: /bin/bash
+
+    - name: Add the users
+      ansible.builtin.user:
+        name: linux
+        create_home: yes
+        shell: /bin/bash

@@ -1,0 +1,15 @@
+---
+- name: create users to all servers with loop 
+  hosts: all
+  become: yes
+  tasks:
+    - name: Add the users
+      ansible.builtin.user:
+        name: "{{ item }}"
+        create_home: yes
+        shell: /bin/bash
+      loop:
+        - e27
+        - e26
+        - e25
+        - e24

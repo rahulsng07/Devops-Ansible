@@ -1,0 +1,16 @@
+---
+- name: install mysql and enable it
+  hosts: all
+  become: yes
+  tasks:
+   - name: install mysql
+     ansible.builtin.apt:
+       name: mysql-server
+       state: present
+       update_cache: yes
+
+   - name: Start service mysql & enable it
+     ansible.builtin.service:
+       name: mysql
+       state: started
+       enabled: yes
